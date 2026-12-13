@@ -1,0 +1,68 @@
+# Orca (https://orca.dev): was beim Anlegen und Entfernen eines Workspace läuft, dazu die
+# Projektbefehle (Start, Tests, Prüfungen). Orca fragt vor der ersten Ausführung und nach jeder
+# Änderung dieser Datei um Freigabe.
+#
+# Mehrere Workspaces teilen sich das PostgreSQL des Hauptcheckouts (Compose-Projekt
+# `web-jeopardy`, Port 5432). Darin bekommt jeder Workspace eine eigene Datenbank
+# `jeopardy_ws_<ordnername>`: Migrationen eines Zweigs treffen so nie die Datenbank `jeopardy`
+# oder die eines anderen Zweigs. Ein anderes Passwort als `jeopardy-local` kommt über
+# POSTGRES_PASSWORD aus der Umgebung (URL-sicher, siehe docs/fragen-datenbank.md).
+
+scripts:
+  # Einmal je neuem Workspace. `npm ci` richtet über `prepare` auch die Git-Hooks (husky) ein.
+  # node_modules wird bewusst nicht geteilt: Die Workspace-Pakete (@jeopardy/*) sind dort
+  # verlinkt, ein geteiltes Verzeichnis würde den Code des Hauptcheckouts ausführen.
+  setup: |
+    cd "${ORCA_WORKTREE_PATH:-.}"
+    npm ci
+  # Vor dem Entfernen: löscht die Datenbank dieses Workspace. Läuft PostgreSQL nicht, bleibt sie
+  # liegen; das Entfernen scheitert daran nie.
+  archive: |
+    cd "${ORCA_WORKTREE_PATH:-.}"
+    db="jeopardy_ws_$(printf %s "${PWD##*/}" | tr "A-Z" "a-z" | tr -c "a-z0-9" "_" | cut -c1-40)"
+    docker compose -p web-jeopardy exec -T postgres dropdb -U jeopardy --if-exists --force "$db" || true
+
+# Der Agent startet erst nach dem Setup: Ohne node_modules scheitern Tests, Typprüfung und die
+# Git-Hooks, und ein zweites `npm ci` des Agents käme dem Setup in die Quere.
+setupAgentStartupPolicy: wait-for-setup
+
+# Kein fester `port`: Vite nimmt 5173 oder den nächsten freien Port, die API einen freien Port.
+commands:
+  - name: Start
+    description: >-
+      Entwicklungsumgebung dieses Workspace: eigene Datenbank (migriert und befüllt sich beim
+      ersten Start), API mit /admin ohne Anmeldung und Weboberfläche. Strg+C beendet beides.
+    command: >-
+      (
+      db="jeopardy_ws_$(printf %s "${PWD##*/}" | tr "A-Z" "a-z" | tr -c "a-z0-9" "_" | cut -c1-40)";
+      port="$(node -e "const s=require('net').createServer();s.listen(0,'127.0.0.1',()=>{console.log(s.address().port);s.close()})")";
+      docker compose -p web-jeopardy up -d --no-recreate --wait postgres || exit 1;
+      docker compose -p web-jeopardy exec -T postgres createdb -U jeopardy "$db" 2>/dev/null;
+      DATABASE_URL="postgresql://jeopardy:${POSTGRES_PASSWORD:-jeopardy-local}@127.0.0.1:5432/$db"
+      PORT="$port" ADMIN_AUTH=dev npm run dev:api &
+      trap "trap - EXIT INT TERM; kill 0" EXIT INT TERM;
+      API_PROXY_TARGET="http://127.0.0.1:$port" npm run dev
+      )
+  - name: Tests
+    description: Unit- und Komponententests (Vitest)
+    command: npm test
+  - name: Tests (Datenbank)
+    description: >-
+      Integrationstests gegen die gemeinsame Datenbank `jeopardy_test`; jeder Lauf arbeitet in
+      einem eigenen temporären Schema.
+    command: >-
+      docker compose -p web-jeopardy up -d --no-recreate --wait postgres &&
+      { docker compose -p web-jeopardy exec -T postgres createdb -U jeopardy jeopardy_test 2>/dev/null || true; } &&
+      DATABASE_URL="postgresql://jeopardy:${POSTGRES_PASSWORD:-jeopardy-local}@127.0.0.1:5432/jeopardy_test"
+      npm run test:db
+  - name: Tests (E2E)
+    description: >-
+      Playwright gegen den gebauten Stand auf Port 4173 (API gemockt). Nicht in zwei Workspaces
+      gleichzeitig starten: Der zweite Lauf würde den Server des ersten mitbenutzen.
+    command: npx playwright install chromium && npm run test:e2e
+  - name: Prüfen
+    description: Format, Lint, Typen und Fragenpools wie in der Pipeline (ohne Tests)
+    command: npm run format:check && npm run lint && npm run typecheck && npm run validate:content
+  - name: Formatieren
+    description: Prettier und ESLint mit automatischer Korrektur über das gesamte Repository
+    command: npm run format && npm run lint:fix
