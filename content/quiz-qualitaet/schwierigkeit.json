@@ -1,0 +1,119 @@
+{
+  "beschreibung": "Maßstab für die Stufe einer Frage. Geschätzt wird der Anteil der Teams einer typischen deutschen Kneipenquiz-Runde (drei bis fünf Leute, gemischtes Alter, kein Handy, etwa 30 Sekunden Bedenkzeit), die die Antwort richtig geben. Die Ankerfragen dienen nur der Kalibrierung und werden nicht als Quizfragen verwendet. Sobald genug echte Bewertungen aus „Fragen bewerten“ vorliegen, sollten sie durch Fragen mit belegter Stufe ersetzt werden.",
+  "skala": [
+    { "stufe": 1, "anteilAb": 90, "gedacht": "Weiß praktisch jedes Team." },
+    { "stufe": 2, "anteilAb": 75, "gedacht": "Breites Publikum, kurzes Nachdenken." },
+    { "stufe": 3, "anteilAb": 60, "gedacht": "Allgemeinbildung ohne Spezialwissen." },
+    { "stufe": 4, "anteilAb": 45, "gedacht": "Wer sich für das Thema interessiert, kommt darauf." },
+    { "stufe": 5, "anteilAb": 30, "gedacht": "Verlangt Vorwissen; die Hälfte der Teams rät." },
+    { "stufe": 6, "anteilAb": 20, "gedacht": "Solide Kenntnis des Themas oder gutes Kombinieren." },
+    { "stufe": 7, "anteilAb": 12, "gedacht": "Detailwissen, das man sich angelesen haben muss." },
+    { "stufe": 8, "anteilAb": 5, "gedacht": "Fachwissen oder ein sehr gutes Gedächtnis." },
+    { "stufe": 9, "anteilAb": 0, "gedacht": "Nur einzelne Teams; auch Kenner überlegen." }
+  ],
+  "anker": [
+    {
+      "stufe": 1,
+      "anteil": 97,
+      "frage": "Welche Farbe haben Feuerwehrautos in Deutschland üblicherweise?",
+      "antwort": "Rot"
+    },
+    {
+      "stufe": 1,
+      "anteil": 93,
+      "frage": "Wie viele Minuten dauert eine reguläre Halbzeit im Fußball?",
+      "antwort": "45"
+    },
+    {
+      "stufe": 2,
+      "anteil": 85,
+      "frage": "Wie viele Bundesländer hat Deutschland?",
+      "antwort": "16"
+    },
+    {
+      "stufe": 2,
+      "anteil": 78,
+      "frage": "Welcher Planet ist der Sonne am nächsten?",
+      "antwort": "Merkur"
+    },
+    {
+      "stufe": 3,
+      "anteil": 70,
+      "frage": "Welches chemische Element hat das Symbol Fe?",
+      "antwort": "Eisen"
+    },
+    {
+      "stufe": 3,
+      "anteil": 63,
+      "frage": "Wer malte „Die Sternennacht“?",
+      "antwort": "Vincent van Gogh"
+    },
+    {
+      "stufe": 4,
+      "anteil": 55,
+      "frage": "Wie viele Spieler einer Volleyballmannschaft stehen gleichzeitig auf dem Feld?",
+      "antwort": "Sechs"
+    },
+    { "stufe": 4, "anteil": 48, "frage": "Welcher Fluss fließt durch Prag?", "antwort": "Moldau" },
+    {
+      "stufe": 5,
+      "anteil": 40,
+      "frage": "Welches Edelgas bringt klassische Leuchtreklamen rot zum Leuchten?",
+      "antwort": "Neon"
+    },
+    {
+      "stufe": 5,
+      "anteil": 33,
+      "frage": "Wer schrieb den Roman „Die Blechtrommel“?",
+      "antwort": "Günter Grass"
+    },
+    {
+      "stufe": 6,
+      "anteil": 27,
+      "frage": "Wie heißt der längste Fluss Asiens?",
+      "antwort": "Jangtse"
+    },
+    {
+      "stufe": 6,
+      "anteil": 22,
+      "frage": "In welchem Jahr wurde in Westdeutschland die D-Mark eingeführt?",
+      "antwort": "1948"
+    },
+    {
+      "stufe": 7,
+      "anteil": 16,
+      "frage": "Welcher Komponist schrieb die Oper „Der Freischütz“?",
+      "antwort": "Carl Maria von Weber"
+    },
+    {
+      "stufe": 7,
+      "anteil": 13,
+      "frage": "Wie heißt die Hauptstadt von Kasachstan?",
+      "antwort": "Astana"
+    },
+    {
+      "stufe": 8,
+      "anteil": 9,
+      "frage": "Für welches chemische Element steht das Symbol W?",
+      "antwort": "Wolfram"
+    },
+    {
+      "stufe": 8,
+      "anteil": 6,
+      "frage": "Zwischen welchen beiden Städten fuhr 1835 die erste deutsche Eisenbahn?",
+      "antwort": "Nürnberg und Fürth"
+    },
+    {
+      "stufe": 9,
+      "anteil": 3,
+      "frage": "Wie heißt die Hauptstadt von Bhutan?",
+      "antwort": "Thimphu"
+    },
+    {
+      "stufe": 9,
+      "anteil": 2,
+      "frage": "Wie heißt der höchste Gipfel des Kilimandscharo?",
+      "antwort": "Uhuru Peak"
+    }
+  ]
+}

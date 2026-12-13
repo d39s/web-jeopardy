@@ -1,0 +1,490 @@
+{
+  "beschreibung": "Abgedroschene Kneipenquiz-Fakten. Treffer meldet „npm run questions -- pruefen“; ob eine Frage trotzdem frisch genug ist, entscheidet die Dublettenprüfung. Neue Klassiker einfach ergänzen. Ein Eintrag trifft, wenn alle Stichworte in Frage oder Antwort vorkommen oder die Antwort gleich ist und mindestens ein Stichwort vorkommt.",
+  "eintraege": [
+    {
+      "fakt": "Hauptstadt von Australien",
+      "antwort": "Canberra",
+      "stichworte": ["Australien", "Hauptstadt"]
+    },
+    {
+      "fakt": "Hauptstadt von Kanada",
+      "antwort": "Ottawa",
+      "stichworte": ["Kanada", "Hauptstadt"]
+    },
+    {
+      "fakt": "Hauptstadt von Brasilien",
+      "antwort": "Brasília",
+      "stichworte": ["Brasilien", "Hauptstadt"]
+    },
+    {
+      "fakt": "Hauptstadt der Schweiz",
+      "antwort": "Bern",
+      "stichworte": ["Schweiz", "Hauptstadt"]
+    },
+    {
+      "fakt": "Hauptstadt der Türkei",
+      "antwort": "Ankara",
+      "stichworte": ["Türkei", "Hauptstadt"]
+    },
+    {
+      "fakt": "Hauptstadt von Neuseeland",
+      "antwort": "Wellington",
+      "stichworte": ["Neuseeland", "Hauptstadt"]
+    },
+    {
+      "fakt": "Kleinster Staat der Welt",
+      "antwort": "Vatikanstadt",
+      "stichworte": ["kleinste"]
+    },
+    {
+      "fakt": "Längster Fluss der Welt",
+      "antwort": "Nil",
+      "stichworte": ["längste", "Fluss"]
+    },
+    {
+      "fakt": "Höchster Berg der Welt",
+      "antwort": "Mount Everest",
+      "stichworte": ["höchste", "Berg"]
+    },
+    {
+      "fakt": "Tiefste Stelle der Meere",
+      "antwort": "Marianengraben",
+      "stichworte": ["tiefste"]
+    },
+    {
+      "fakt": "Größter Ozean",
+      "antwort": "Pazifik",
+      "stichworte": ["größte", "Ozean"]
+    },
+    {
+      "fakt": "Flächengrößtes Land der Welt",
+      "antwort": "Russland",
+      "stichworte": ["größte", "Land"]
+    },
+    {
+      "fakt": "Größte Wüste der Welt",
+      "antwort": "Antarktis",
+      "stichworte": ["größte", "Wüste"]
+    },
+    {
+      "fakt": "Doppelte Binnenländer",
+      "antwort": "Liechtenstein und Usbekistan",
+      "stichworte": ["Binnenland"]
+    },
+    {
+      "fakt": "Stadt Timbuktu",
+      "antwort": "Mali",
+      "stichworte": ["Timbuktu"]
+    },
+    {
+      "fakt": "Höchstgelegener Regierungssitz",
+      "antwort": "La Paz",
+      "stichworte": ["höchstgelegene"]
+    },
+    {
+      "fakt": "Land in Stiefelform",
+      "antwort": "Italien",
+      "stichworte": ["Stiefel"]
+    },
+    {
+      "fakt": "Höchster Berg Deutschlands",
+      "antwort": "Zugspitze",
+      "stichworte": ["höchste", "Berg", "Deutschland"]
+    },
+    {
+      "fakt": "Eiffelturm",
+      "antwort": "Paris",
+      "stichworte": ["Eiffelturm"]
+    },
+    {
+      "fakt": "Loreley-Felsen",
+      "antwort": "Rhein",
+      "stichworte": ["Loreley"]
+    },
+    {
+      "fakt": "Drei Herzen beim Oktopus",
+      "antwort": "Drei",
+      "stichworte": ["Herz", "Oktopus"]
+    },
+    {
+      "fakt": "Drei Herzen beim Kraken",
+      "antwort": "Drei",
+      "stichworte": ["Herz", "Krake"]
+    },
+    {
+      "fakt": "Würfelförmiger Kot",
+      "antwort": "Wombat",
+      "stichworte": ["würfelförmig"]
+    },
+    {
+      "fakt": "Größtes Tier der Erde",
+      "antwort": "Blauwal",
+      "stichworte": ["größte", "Tier"]
+    },
+    {
+      "fakt": "Schnellstes Landtier",
+      "antwort": "Gepard",
+      "stichworte": ["schnellste", "Landtier"]
+    },
+    {
+      "fakt": "Beine einer Spinne",
+      "antwort": "Acht",
+      "stichworte": ["Beine", "Spinne"]
+    },
+    {
+      "fakt": "Flamingos sind rosa wegen ihrer Nahrung",
+      "antwort": "Nahrung",
+      "stichworte": ["Flamingo", "rosa"]
+    },
+    {
+      "fakt": "Halswirbel der Giraffe",
+      "antwort": "Sieben",
+      "stichworte": ["Halswirbel", "Giraffe"]
+    },
+    {
+      "fakt": "Mägen der Kuh",
+      "antwort": "Vier",
+      "stichworte": ["Mägen", "Kuh"]
+    },
+    {
+      "fakt": "Auge des Straußes größer als sein Gehirn",
+      "antwort": "Strauß",
+      "stichworte": ["Auge", "Gehirn"]
+    },
+    {
+      "fakt": "Gedächtnis des Goldfischs",
+      "antwort": "Goldfisch",
+      "stichworte": ["Goldfisch", "Gedächtnis"]
+    },
+    {
+      "fakt": "Seepferdchen-Männchen tragen die Jungen aus",
+      "antwort": "Seepferdchen",
+      "stichworte": ["Seepferdchen", "Männchen"]
+    },
+    {
+      "fakt": "Haut des Eisbären",
+      "antwort": "Schwarz",
+      "stichworte": ["Eisbär", "Haut"]
+    },
+    {
+      "fakt": "Fingerabdrücke des Koalas",
+      "antwort": "Koala",
+      "stichworte": ["Koala", "Fingerabdruck"]
+    },
+    {
+      "fakt": "Banane ist eine Beere",
+      "antwort": "Banane",
+      "stichworte": ["Beere", "Banane"]
+    },
+    {
+      "fakt": "Erdbeere ist keine Beere",
+      "antwort": "Erdbeere",
+      "stichworte": ["Erdbeere", "Beere"]
+    },
+    {
+      "fakt": "Tomate ist botanisch eine Frucht",
+      "antwort": "Tomate",
+      "stichworte": ["Tomate", "Frucht"]
+    },
+    {
+      "fakt": "Ein Tag auf der Venus dauert länger als ein Jahr",
+      "antwort": "Venus",
+      "stichworte": ["Tag", "Jahr", "Planet"]
+    },
+    {
+      "fakt": "Honig verdirbt praktisch nie",
+      "antwort": "Honig",
+      "stichworte": ["verdirbt"]
+    },
+    {
+      "fakt": "Chemisches Symbol Au",
+      "antwort": "Gold",
+      "stichworte": ["Symbol", "Au"]
+    },
+    {
+      "fakt": "Formel H2O",
+      "antwort": "Wasser",
+      "stichworte": ["H2O"]
+    },
+    {
+      "fakt": "Diamant besteht aus Kohlenstoff",
+      "antwort": "Kohlenstoff",
+      "stichworte": ["Diamant"]
+    },
+    {
+      "fakt": "Eiffelturm ist im Sommer höher",
+      "antwort": "Eiffelturm",
+      "stichworte": ["Eiffelturm", "Sommer"]
+    },
+    {
+      "fakt": "Knochen eines Erwachsenen",
+      "antwort": "206",
+      "stichworte": ["Knochen", "Erwachsene"]
+    },
+    {
+      "fakt": "Farbe der Blackbox",
+      "antwort": "Orange",
+      "stichworte": ["Flugschreiber"]
+    },
+    {
+      "fakt": "Farbe der Blackbox",
+      "antwort": "Orange",
+      "stichworte": ["Blackbox"]
+    },
+    {
+      "fakt": "Kürzester Krieg der Geschichte",
+      "antwort": "Sansibar",
+      "stichworte": ["kürzeste", "Krieg"]
+    },
+    {
+      "fakt": "Kleopatra lebte näher an der Mondlandung als am Pyramidenbau",
+      "antwort": "Kleopatra",
+      "stichworte": ["Kleopatra", "Pyramide"]
+    },
+    {
+      "fakt": "Napoleons Körpergröße",
+      "antwort": "Napoleon",
+      "stichworte": ["Napoleon", "groß"]
+    },
+    {
+      "fakt": "Erster Mensch auf dem Mond",
+      "antwort": "Neil Armstrong",
+      "stichworte": ["Mond", "erste", "Mensch"]
+    },
+    {
+      "fakt": "Jahr des Mauerfalls",
+      "antwort": "1989",
+      "stichworte": ["Mauer", "fiel"]
+    },
+    {
+      "fakt": "Untergang der Titanic",
+      "antwort": "1912",
+      "stichworte": ["Titanic", "sank"]
+    },
+    {
+      "fakt": "Kolumbus erreicht Amerika",
+      "antwort": "1492",
+      "stichworte": ["Kolumbus"]
+    },
+    {
+      "fakt": "Jahr des Reinheitsgebots",
+      "antwort": "1516",
+      "stichworte": ["Reinheitsgebot"]
+    },
+    {
+      "fakt": "Geburtsname von Freddie Mercury",
+      "antwort": "Farrokh Bulsara",
+      "stichworte": ["Freddie", "Mercury"]
+    },
+    {
+      "fakt": "ABBA gewinnt den ESC",
+      "antwort": "Waterloo",
+      "stichworte": ["ABBA"]
+    },
+    {
+      "fakt": "Lena gewinnt den ESC",
+      "antwort": "Satellite",
+      "stichworte": ["Lena", "Eurovision"]
+    },
+    {
+      "fakt": "Yellow Submarine",
+      "antwort": "The Beatles",
+      "stichworte": ["Yellow", "Submarine"]
+    },
+    {
+      "fakt": "Nenas Luftballons",
+      "antwort": "99",
+      "stichworte": ["Luftballon"]
+    },
+    {
+      "fakt": "Bohemian Rhapsody",
+      "antwort": "Queen",
+      "stichworte": ["Bohemian", "Rhapsody"]
+    },
+    {
+      "fakt": "Wo hängt die Mona Lisa",
+      "antwort": "Louvre",
+      "stichworte": ["Mona", "Lisa"]
+    },
+    {
+      "fakt": "Geburtsort Mozarts",
+      "antwort": "Salzburg",
+      "stichworte": ["Mozart", "geboren"]
+    },
+    {
+      "fakt": "Taubheit Beethovens",
+      "antwort": "Beethoven",
+      "stichworte": ["taub"]
+    },
+    {
+      "fakt": "Tatort seit 1970",
+      "antwort": "Tatort",
+      "stichworte": ["Tatort"]
+    },
+    {
+      "fakt": "Simpsons in Springfield",
+      "antwort": "Die Simpsons",
+      "stichworte": ["Springfield"]
+    },
+    {
+      "fakt": "Ich schau dir in die Augen, Kleines",
+      "antwort": "Casablanca",
+      "stichworte": ["Augen", "Kleines"]
+    },
+    {
+      "fakt": "Rick's Café",
+      "antwort": "Casablanca",
+      "stichworte": ["Rick", "Café"]
+    },
+    {
+      "fakt": "Café in Friends",
+      "antwort": "Central Perk",
+      "stichworte": ["Friends", "Café"]
+    },
+    {
+      "fakt": "Homers Stammkneipe",
+      "antwort": "Moe's Taverne",
+      "stichworte": ["Homer", "Kneipe"]
+    },
+    {
+      "fakt": "Jack in Titanic",
+      "antwort": "Leonardo DiCaprio",
+      "stichworte": ["Titanic", "Jack"]
+    },
+    {
+      "fakt": "Erster Bond-Darsteller",
+      "antwort": "Sean Connery",
+      "stichworte": ["Bond", "erste"]
+    },
+    {
+      "fakt": "Spieler einer Fußballmannschaft",
+      "antwort": "Elf",
+      "stichworte": ["Spieler", "Fußballmannschaft"]
+    },
+    {
+      "fakt": "Olympische Ringe",
+      "antwort": "Fünf",
+      "stichworte": ["Ringe", "olympisch"]
+    },
+    {
+      "fakt": "Marathondistanz",
+      "antwort": "42,195 Kilometer",
+      "stichworte": ["Marathon"]
+    },
+    {
+      "fakt": "100-Meter-Weltrekord",
+      "antwort": "Usain Bolt",
+      "stichworte": ["100", "Meter", "Weltrekord"]
+    },
+    {
+      "fakt": "WM-Siegtor 2014",
+      "antwort": "Mario Götze",
+      "stichworte": ["2014", "Finale"]
+    },
+    {
+      "fakt": "Kasparow gegen Deep Blue",
+      "antwort": "Garri Kasparow",
+      "stichworte": ["Deep", "Blue"]
+    },
+    {
+      "fakt": "Erster Bundesliga-Meister",
+      "antwort": "1. FC Köln",
+      "stichworte": ["erste", "Bundesliga", "Meister"]
+    },
+    {
+      "fakt": "Höchstpunktzahl mit drei Darts",
+      "antwort": "180",
+      "stichworte": ["Darts", "drei"]
+    },
+    {
+      "fakt": "Bullseye beim Darts",
+      "antwort": "50",
+      "stichworte": ["Bullseye"]
+    },
+    {
+      "fakt": "Strike und Spare",
+      "antwort": "Bowling",
+      "stichworte": ["Strike", "Spare"]
+    },
+    {
+      "fakt": "Haribo",
+      "antwort": "Hans Riegel, Bonn",
+      "stichworte": ["Haribo"]
+    },
+    {
+      "fakt": "Adidas",
+      "antwort": "Adi Dassler",
+      "stichworte": ["Adidas"]
+    },
+    {
+      "fakt": "Aldi",
+      "antwort": "Albrecht Discount",
+      "stichworte": ["Aldi"]
+    },
+    {
+      "fakt": "Hanuta",
+      "antwort": "Haselnusstafel",
+      "stichworte": ["Hanuta"]
+    },
+    {
+      "fakt": "Laser",
+      "antwort": "Light Amplification by Stimulated Emission of Radiation",
+      "stichworte": ["Laser"]
+    },
+    {
+      "fakt": "Radar",
+      "antwort": "Radio Detection and Ranging",
+      "stichworte": ["Radar"]
+    },
+    {
+      "fakt": "NATO",
+      "antwort": "North Atlantic Treaty Organization",
+      "stichworte": ["NATO"]
+    },
+    {
+      "fakt": "Hapag",
+      "antwort": "Hamburg-Amerikanische Packetfahrt-Actien-Gesellschaft",
+      "stichworte": ["Hapag"]
+    },
+    {
+      "fakt": "Erfindung der Currywurst",
+      "antwort": "Herta Heuwer",
+      "stichworte": ["Currywurst"]
+    },
+    {
+      "fakt": "Erfinder des Dübels",
+      "antwort": "Artur Fischer",
+      "stichworte": ["Dübel"]
+    },
+    {
+      "fakt": "Tag der Deutschen Einheit",
+      "antwort": "3. Oktober",
+      "stichworte": ["Einheit"]
+    },
+    {
+      "fakt": "Brandenburger Tor",
+      "antwort": "Brandenburger Tor",
+      "stichworte": ["Quadriga"]
+    },
+    {
+      "fakt": "Skatkarten",
+      "antwort": "32",
+      "stichworte": ["Skat", "Karten"]
+    },
+    {
+      "fakt": "Oktoberfest auf der Theresienwiese",
+      "antwort": "Oktoberfest",
+      "stichworte": ["Theresienwiese"]
+    },
+    {
+      "fakt": "Kölschkranz",
+      "antwort": "Kranz",
+      "stichworte": ["Kölsch"]
+    },
+    {
+      "fakt": "Reinheitsgebot-Zutaten",
+      "antwort": "Wasser, Malz, Hopfen und Hefe",
+      "stichworte": ["Reinheitsgebot", "Zutat"]
+    }
+  ]
+}
