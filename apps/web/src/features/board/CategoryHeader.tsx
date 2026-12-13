@@ -1,5 +1,6 @@
 import type { CategoryColor } from '@jeopardy/game-core';
 import { cardClasses } from '../../components/ui/Card';
+import { themeCategoryColor } from '../../lib/categoryColor';
 import { cn } from '../../lib/cn';
 
 export interface CategoryHeaderProps {
@@ -17,10 +18,10 @@ export function CategoryHeader({ name, color }: CategoryHeaderProps) {
       className={cn(
         cardClasses,
         'flex items-center justify-center border-transparent px-2 py-3 text-center',
-        'text-bg text-[clamp(0.9rem,1.6vw,1.4rem)] font-bold uppercase tracking-wide',
+        'text-on-cat text-[clamp(0.9rem,1.6vw,1.4rem)] font-bold uppercase tracking-wide',
         'hyphens-auto break-words',
       )}
-      style={{ backgroundColor: color }}
+      style={{ backgroundColor: themeCategoryColor(color) }}
     >
       {name}
     </div>

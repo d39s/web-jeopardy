@@ -14,7 +14,7 @@ const base =
   'disabled:cursor-not-allowed disabled:opacity-40';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-cat-1 text-bg hover:brightness-110',
+  primary: 'bg-cat-1 text-on-cat hover:brightness-110',
   ghost: 'border border-border bg-surface text-text hover:bg-surface-hi',
   success: 'border border-positive/40 bg-positive-soft text-positive hover:bg-positive/25',
   danger: 'border border-negative/40 bg-negative-soft text-negative hover:bg-negative/25',

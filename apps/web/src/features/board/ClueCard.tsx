@@ -1,6 +1,7 @@
 import type { CategoryColor, ClueSummary } from '@jeopardy/game-core';
 import { cardClasses } from '../../components/ui/Card';
 import { de } from '../../i18n/de';
+import { themeCategoryColor } from '../../lib/categoryColor';
 import { cn } from '../../lib/cn';
 
 export interface ClueCardProps {
@@ -91,7 +92,11 @@ export function ClueCard({
           : 'cursor-pointer hover:bg-surface-hi',
         sparkle && !scored && 'animate-funkeln',
       )}
-      style={scored ? undefined : { color, animationDelay: `${sparkleDelayMs}ms` }}
+      style={
+        scored
+          ? undefined
+          : { color: themeCategoryColor(color), animationDelay: `${sparkleDelayMs}ms` }
+      }
     >
       <span className="flex max-w-full items-baseline justify-center gap-1 leading-none">
         {mark ? (
