@@ -9,6 +9,8 @@ vorgesehen; die Auslieferung erfolgt als Docker-Container.
 - [Fragen pflegen](content/README.md) – Aufbau der Fragenpools, Schwierigkeit, Import
 - [Inhalte für Agents erstellen](docs/content-authoring-handoff.md) – Kategorien,
   Spalten und Fragen als ergänzende SQL-Dateien, Tabellen und Qualitätsregeln
+- [Fragen-Workflow](docs/fragen-workflow.md) – neue Fragen schreiben lassen, auf Dubletten,
+  Klassiker und Fakten prüfen und die Schwierigkeit blind von mehreren Agenten schätzen lassen
 - [Agent-Skill: create-jeopardy-questions](.github/skills/create-jeopardy-questions/SKILL.md) –
   wiederverwendbarer Workflow und SQL-Vorlage zur manuellen Übernahme
 - [Fragen-Datenbank und API](docs/fragen-datenbank.md) – PostgreSQL, lokale Einrichtung,
@@ -86,24 +88,25 @@ npm run dev          # http://localhost:5173
 
 ## Skripte
 
-| Befehl                     | Zweck                                           |
-| -------------------------- | ----------------------------------------------- |
-| `npm run dev`              | Entwicklungsserver                              |
-| `npm run dev:api`          | Fragen-API (benötigt `DATABASE_URL`)            |
-| `npm run db:migrate`       | PostgreSQL-Schema migrieren                     |
-| `npm run db:seed`          | Fragen einmalig initialisieren                  |
-| `npm run db:import`        | JSON-Pools bewusst in PostgreSQL übernehmen     |
-| `npm run test:db`          | Integration gegen separate PostgreSQL-Test-DB   |
-| `npm run build`            | Produktions-Build nach `apps/web/dist`          |
-| `npm run preview`          | Gebautes Ergebnis lokal ausliefern              |
-| `npm run lint`             | ESLint über das gesamte Monorepo                |
-| `npm run typecheck`        | TypeScript-Prüfung aller Projekte               |
-| `npm test`                 | Unit- und Komponententests (Vitest)             |
-| `npm run test:coverage`    | Tests mit Coverage-Schwellen für `game-core`    |
-| `npm run test:junit`       | Wie oben, zusätzlich JUnit-Bericht für CI       |
-| `npm run test:e2e`         | End-to-End-Tests (Playwright)                   |
-| `npm run validate:content` | Prüft Index und Fragenpools in `content/topics` |
-| `npm run build:info`       | Commit und Datum für die Fußzeile bereitstellen |
+| Befehl                     | Zweck                                             |
+| -------------------------- | ------------------------------------------------- |
+| `npm run dev`              | Entwicklungsserver                                |
+| `npm run dev:api`          | Fragen-API (benötigt `DATABASE_URL`)              |
+| `npm run db:migrate`       | PostgreSQL-Schema migrieren                       |
+| `npm run db:seed`          | Fragen einmalig initialisieren                    |
+| `npm run db:import`        | JSON-Pools bewusst in PostgreSQL übernehmen       |
+| `npm run test:db`          | Integration gegen separate PostgreSQL-Test-DB     |
+| `npm run build`            | Produktions-Build nach `apps/web/dist`            |
+| `npm run preview`          | Gebautes Ergebnis lokal ausliefern                |
+| `npm run lint`             | ESLint über das gesamte Monorepo                  |
+| `npm run typecheck`        | TypeScript-Prüfung aller Projekte                 |
+| `npm test`                 | Unit- und Komponententests (Vitest)               |
+| `npm run test:coverage`    | Tests mit Coverage-Schwellen für `game-core`      |
+| `npm run test:junit`       | Wie oben, zusätzlich JUnit-Bericht für CI         |
+| `npm run test:e2e`         | End-to-End-Tests (Playwright)                     |
+| `npm run validate:content` | Prüft Index und Fragenpools in `content/topics`   |
+| `npm run questions -- …`   | Fragen-Workflow: Korpus, Prüfung, Auswertung, SQL |
+| `npm run build:info`       | Commit und Datum für die Fußzeile bereitstellen   |
 
 ## Continuous Integration
 

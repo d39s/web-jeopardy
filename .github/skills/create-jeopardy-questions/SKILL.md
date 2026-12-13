@@ -24,12 +24,13 @@ Testdatenbank ist erlaubt; andernfalls Grenzen der Prüfung im Abschlussbericht 
 2. Tatsächliches Schema prüfen: `apps/api/migrations/001-question-library.sql`,
    `002-difficulty-ratings.sql` und `packages/game-core/src/schema.ts`.
    Bekannte Seed-Daten in `content/topics/` sind nur ein Anhaltspunkt, kein aktueller DB-Abzug.
-3. Fakten recherchieren und Fragen eigenständig formulieren. Quellen und offene Unsicherheiten
-   in einer begleitenden Markdown-Datei sammeln. Keine fremden Fragensammlungen kopieren.
+3. Fakten recherchieren und Fragen eigenständig formulieren, nach dem Qualitätsablauf unten.
+   Quellen und offene Unsicherheiten im Bericht sammeln. Keine fremden Fragensammlungen kopieren.
 4. SQL unter `content/sql/<datum>-<kategorie-id>-<kurzer-zweck>.sql` liefern.
    Bericht daneben mit gleichem Basisnamen und `.md`. Prüfe vorhandene Dateinamen;
    keine bestehende Lieferung überschreiben. Dateien sind manuelle Artefakte, keine Migrationen.
-5. [SQL-Vorlage](./assets/add-content.sql) kopieren und die drei Eingabeblöcke mit echten
+5. SQL mit `npm run questions -- sql` aus den angenommenen Fragen erzeugen; das Skript füllt die
+   [SQL-Vorlage](./assets/add-content.sql). Von Hand nur die drei Eingabeblöcke mit echten
    Daten füllen. Die Vorlage ist ohne Eingabedaten absichtlich nicht ausführbar.
    SQL-Literale korrekt escapen: `O'Brien` wird `'O''Brien'`. UTF-8 verwenden.
 6. Validieren: Syntax, IDs, Fremdschlüssel, Zeichenlimits, Ausgangsstufen, Spielbarkeit
@@ -37,6 +38,27 @@ Testdatenbank ist erlaubt; andernfalls Grenzen der Prüfung im Abschlussbericht 
    gleicher Bestand nach Wiederholung, bestehende Ratings und Inhalte unverändert.
 7. Bericht mit Pfaden, Kategorie-/Rubrik-IDs, Fragenanzahl je Stufe, Quellen und Prüfergebnis
    liefern. **Nicht behaupten, die Fragen seien bereits importiert.**
+
+## Qualitätsablauf (verbindlich für neue Fragen)
+
+Neue Fragen laufen durch den [Fragen-Workflow](../../../docs/fragen-workflow.md). In Claude Code
+übernimmt das der gespeicherte Workflow `quizfragen` je Rubrik. Andere Agenten gehen dieselben
+Schritte nacheinander durch und schreiben jedes Ergebnis als Datei unter `content/.work/<thema>/<rubrik>/`:
+
+1. `npm run questions -- korpus` und `npm run questions -- export --thema <id> --rubrik <id> --out <dir>/bestand.json`.
+2. **Schreiben** nach [`content/quiz-qualitaet/richtlinien.md`](../../../content/quiz-qualitaet/richtlinien.md):
+   keine Fakten aus `klassiker.json`, Stufe nach `schwierigkeit.json`, etwa 60 % mehr Entwürfe als benötigt.
+   Ergebnis `entwurf-<band>.json`.
+3. `npm run questions -- zusammenfuehren …` und `npm run questions -- pruefen <dir>/kandidaten.json`.
+4. **Getrennte Durchgänge,** möglichst in eigenen Subagenten ohne den Schreibkontext:
+   Dubletten und Klassiker (`dubletten.json`), Fakten per Websuche (`fakten-<n>.json`) und mindestens zwei,
+   besser drei **blinde** Schwierigkeitsschätzungen, die nur `kandidaten-blind.json` lesen (`stufen-<name>.json`).
+   Jede Datei mit `npm run questions -- format <datei>` prüfen.
+5. `npm run questions -- auswerten --dir <dir> --ziel 11` entscheidet. Danach
+   `npm run questions -- sql …` erzeugt Lieferung und Bericht in `content/sql/`.
+
+Fragen, die diesen Ablauf nicht durchlaufen haben, nicht als SQL liefern. Vorhandene Fragen lassen sich
+mit Modus `pruefen` bewerten; daraus entstehen nur Empfehlungen, keine Änderungen an der Datenbank.
 
 ## Fachliche Struktur
 

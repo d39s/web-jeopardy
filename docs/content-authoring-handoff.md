@@ -17,6 +17,13 @@ Transaktion, Eingabeblöcke, Konfliktprüfung und append-only Einfügungen. Ohne
 Eingabedaten bricht die Vorlage absichtlich ab. Eine Prüfung in einer isolierten Test-DB
 ist möglich; **kein Import in die Anwendungsdatenbank ohne gesonderten Auftrag**.
 
+## Qualitätsablauf
+
+Neue Fragen entstehen über den [Fragen-Workflow](fragen-workflow.md): Schreiben nach
+[Richtlinien](../content/quiz-qualitaet/richtlinien.md), automatische Dubletten- und Klassikerprüfung,
+Faktenprüfung per Websuche, blinde Schwierigkeitsschätzung durch mehrere Bewerter und eine
+deterministische Auswertung. `npm run questions -- sql` erzeugt daraus Lieferung und Bericht.
+
 ## 1. Lieferung und Dateiformat
 
 - UTF-8, PostgreSQL-Syntax, explizite Feldlisten, Semikolons; keine Markdown-Codezäune.

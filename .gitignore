@@ -21,8 +21,12 @@ apps/web/.env.production
 # Lokale Datenbankzugänge und API-Schreibtoken.
 .env
 
-# Arbeitskopien und Werkzeugdaten
-.claude/
+# Arbeitskopien und Werkzeugdaten; gespeicherte Claude-Workflows gehören zum Repository.
+.claude/*
+!.claude/workflows/
+
+# Arbeitsverzeichnis des Fragen-Workflows (Entwürfe, Urteile, Korpus).
+content/.work/
 
 # Ablage für Kontext an Claude (Screenshots, Notizen, Testdaten).
 # Bewusst vollständig ausgenommen – nichts daraus gehört ins Repository.
