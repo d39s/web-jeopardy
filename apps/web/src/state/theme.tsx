@@ -78,13 +78,18 @@ export interface ThemeProviderProps {
 }
 
 export function ThemeProvider({ children, initialTheme }: ThemeProviderProps) {
-  const [theme, setThemeState] = useState<ThemeId>(() => initialTheme ?? loadTheme());
+  const [theme, setThemeState] = useState<ThemeId>(() => {
+    const resolved = initialTheme ?? loadTheme();
+    applyThemeToDocument(resolved);
+    return resolved;
+  });
 
   useEffect(() => {
     applyThemeToDocument(theme);
   }, [theme]);
 
   const setTheme = useCallback((next: ThemeId) => {
+    applyThemeToDocument(next);
     setThemeState(next);
     saveTheme(next);
   }, []);
