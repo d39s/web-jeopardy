@@ -211,3 +211,76 @@ export function buildDelivery(
   parts.push(blocks.join(',\n\n') + ';', '');
   return body + parts.join('\n') + '\n' + tail;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Bereinigung: Löschempfehlungen einer Bestandsprüfung als abgesichertes Skript
+
+export interface CleanupItem {
+  topicId: string;
+  id: string;
+  /** Text zum Zeitpunkt der Prüfung; nur exakt so gespeicherte Fragen werden gelöscht. */
+  question: string;
+  answer: string;
+  grund: string;
+}
+
+/**
+ * Löscht die genannten Fragen in einer Transaktion. Sicherungen: Gelöscht wird nur, was noch
+ * wortgleich in der Datenbank steht (im Admin-Backend bearbeitete Fragen bleiben), und das
+ * Skript bricht ab, bevor eine Rubrik unter fünf Fragen fällt. Offene Meldungen zu gelöschten
+ * Fragen gelten wie beim Löschen im Admin-Backend als erledigt.
+ */
+export function buildCleanup(header: string, source: string, items: CleanupItem[]): string {
+  if (!items.length) throw new Error('Keine Fragen zum Löschen.');
+  const rows = items
+    .map(
+      (item) =>
+        `(${[item.topicId, item.id, item.question, item.answer, item.grund.slice(0, 500)].map(literal).join(', ')})`,
+    )
+    .join(',\n');
+  return `${header.endsWith('\n') ? header : `${header}\n`}BEGIN;
+SELECT pg_advisory_xact_lock(391002);
+LOCK TABLE topics, rubrics, questions IN SHARE ROW EXCLUSIVE MODE;
+
+CREATE TEMP TABLE bereinigung (
+  topic_id varchar(64) NOT NULL,
+  id varchar(64) NOT NULL,
+  question varchar(500) NOT NULL,
+  answer varchar(500) NOT NULL,
+  grund varchar(500),
+  PRIMARY KEY (topic_id, id)
+) ON COMMIT DROP;
+
+-- ${items.length} Fragen mit dem Text zum Zeitpunkt der Prüfung
+INSERT INTO bereinigung (topic_id, id, question, answer, grund) VALUES
+${rows};
+
+-- Nur wortgleich gespeicherte Fragen; inzwischen bearbeitete oder gelöschte bleiben unberührt.
+CREATE TEMP TABLE treffer ON COMMIT DROP AS
+SELECT b.topic_id, b.id FROM bereinigung b
+JOIN questions q ON q.topic_id = b.topic_id AND q.id = b.id
+  AND q.question = b.question AND q.answer = b.answer;
+
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM rubrics r
+    WHERE r.topic_id IN (SELECT topic_id FROM bereinigung)
+      AND (SELECT COUNT(*) FROM questions q
+        WHERE q.topic_id = r.topic_id AND q.rubric_id = r.id
+          AND NOT EXISTS (SELECT 1 FROM treffer t WHERE t.topic_id = q.topic_id AND t.id = q.id)) < 5
+  ) THEN
+    RAISE EXCEPTION 'Danach hätte eine Rubrik weniger als 5 Fragen. Zuerst Ersatzfragen einspielen.';
+  END IF;
+  RAISE NOTICE 'Lösche % von % Fragen; die übrigen fehlen bereits oder wurden bearbeitet.',
+    (SELECT COUNT(*) FROM treffer), (SELECT COUNT(*) FROM bereinigung);
+END $$;
+
+UPDATE question_reports qr SET resolved_at = now(), resolved_by = ${literal(`bereinigung:${source}`.slice(0, 200))}
+FROM treffer t
+WHERE qr.topic_id = t.topic_id AND qr.question_id = t.id AND qr.resolved_at IS NULL;
+
+DELETE FROM questions q USING treffer t WHERE q.topic_id = t.topic_id AND q.id = t.id;
+COMMIT;
+`;
+}
