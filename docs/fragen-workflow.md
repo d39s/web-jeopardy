@@ -93,7 +93,11 @@ Ergebnis: `content/.work/<thema>/<rubrik>/bericht.md` und `angenommen.json`.
 **Bestand prüfen:** `{"modus": "pruefen", "thema": "kneipenquiz"}`, optional mit `rubrik`. Der
 Bericht unter `content/.work/<thema>/pruefung-alle/bericht.md` empfiehlt, welche Fragen gelöscht,
 umgestuft oder umformuliert werden sollten. Die Datenbank bleibt unverändert; Änderungen erfolgen
-im Admin-Backend.
+im Admin-Backend. Für viele Löschungen auf einmal
+erzeugt `npm run questions -- bereinigung --dir content/.work/<thema>/pruefung-alle --datum <JJJJ-MM-TT>`
+ein Skript für `/admin/sql`. Es löscht nur Fragen, die noch wortgleich gespeichert sind,
+erledigt offene Meldungen zu ihnen und bricht ab, bevor eine Rubrik unter fünf Fragen fällt.
+Ersatzfragen deshalb vorher einspielen.
 
 ## Aus den Läufen eine Lieferung machen
 

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildDelivery, parseDelivery, questionId } from './sql';
+import { buildCleanup, buildDelivery, parseDelivery, questionId } from './sql';
 
 const template = readFileSync(
   new URL('../../.github/skills/create-jeopardy-questions/assets/add-content.sql', import.meta.url),
@@ -97,5 +97,25 @@ describe('SQL-Lieferungen', () => {
     expect(id).not.toBe(questionId('kneipenquiz', 'typisch-deutsch', 'Andere Frage?'));
     expect(id).toMatch(/^[a-z0-9][a-z0-9-]*$/);
     expect(questionId('t', 'x'.repeat(64), 'F').length).toBeLessThanOrEqual(64);
+  });
+});
+
+describe('buildCleanup', () => {
+  it('löscht nur wortgleiche Fragen und sichert die Mindestgröße der Rubriken ab', () => {
+    const sql = buildCleanup('-- Kopf', 'test', [
+      {
+        topicId: 'kneipenquiz',
+        id: 'a-1',
+        question: "Wer ist O'Brien?",
+        answer: 'Ire',
+        grund: 'Klassiker.',
+      },
+    ]);
+    expect(sql.startsWith('-- Kopf\nBEGIN;')).toBe(true);
+    expect(sql).toContain("('kneipenquiz', 'a-1', 'Wer ist O''Brien?', 'Ire', 'Klassiker.')");
+    expect(sql).toContain('AND q.question = b.question AND q.answer = b.answer');
+    expect(sql).toContain('< 5');
+    expect(sql.trimEnd().endsWith('COMMIT;')).toBe(true);
+    expect(() => buildCleanup('-- Kopf', 'test', [])).toThrow();
   });
 });

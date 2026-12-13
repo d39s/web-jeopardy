@@ -12,3 +12,8 @@ Tabellen und Regeln: [Inhaltserstellung für Agents](../../docs/content-authorin
 
 Keine Secrets, DB-Dumps oder Zugangsdaten ablegen. Keine vorhandenen Fragen, Scores oder
 Historien verändern. Die Skill-Vorlage ohne echte Eingabedaten bricht bewusst ab.
+
+**Ausnahme Bereinigung:** `npm run questions -- bereinigung` erzeugt aus einer Bestandsprüfung des
+[Fragen-Workflows](../../docs/fragen-workflow.md) ein Löschskript (`<datum>-<kategorie>-bereinigung.sql`).
+Es löscht nur Fragen, die noch wortgleich gespeichert sind, und bricht ab, bevor eine Rubrik unter
+fünf Fragen fällt. Auch dieses Skript führt nur der Betreiber aus, erst als Testlauf.

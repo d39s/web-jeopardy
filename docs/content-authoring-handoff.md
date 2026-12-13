@@ -73,6 +73,8 @@ Apostrophe in SQL escapen: `O'Brien` als `'O''Brien'`; `NULL` nicht als String s
 
 - Eine Transaktion: `BEGIN` bis `COMMIT`; Fehler brechen die gesamte Übernahme ab.
 - Nur `INSERT`: **kein `UPDATE`, `DELETE`, `DROP`, `TRUNCATE`, `ALTER` oder Score-Reset**.
+  Einzige Ausnahme sind Bereinigungsskripte aus einer Bestandsprüfung, siehe
+  [Fragen-Workflow](fragen-workflow.md).
   Temporäre Eingabetabellen mit `ON COMMIT DROP` sind erlaubt.
 - Advisory-Lock `pg_advisory_xact_lock(391002)` wie bestehender Import/Ratingzugriffe;
   Schreiblocks für die Inhalts-Tabellen verhindern konkurrierende Positionsberechnung.
