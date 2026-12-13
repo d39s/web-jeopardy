@@ -1,6 +1,145 @@
 @import 'tailwindcss';
 @import './tokens.css';
 
+/*
+ * Weihnachtsthemes (Dark & Light).
+ * Überschreiben ausschließlich die CSS-Custom-Properties aus tokens.css –
+ * das Standardtheme (:root) bleibt unverändert.
+ */
+:root[data-theme='christmas-dark'] {
+  color-scheme: dark;
+  --color-bg: #0b1612;
+  --color-surface: #12231d;
+  --color-surface-hi: #1a332a;
+  --color-surface-mut: #0e1b16;
+  --color-border: #2a4a3e;
+  --color-text: #f7f3e9;
+  --color-text-muted: #9eb5ab;
+  --color-on-cat: #0b1612;
+
+  --color-cat-1: #f0c05a;
+  --color-cat-2: #e65c5c;
+  --color-cat-3: #5fd4a0;
+  --color-cat-4: #7cc6f2;
+  --color-cat-5: #d89be8;
+
+  --color-positive: #4be38f;
+  --color-positive-soft: #103322;
+  --color-negative: #ff6b6b;
+  --color-negative-soft: #3b191c;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --shadow-card:
+    inset 0 1px 0 rgb(255 250 235 / 0.14), 0 3px 0 rgb(0 0 0 / 0.48), 0 12px 28px rgb(0 0 0 / 0.36);
+}
+
+:root[data-theme='christmas-light'] {
+  color-scheme: light;
+  --color-bg: #f6f1e7;
+  --color-surface: #fffdf8;
+  --color-surface-hi: #f4ead8;
+  --color-surface-mut: #ebe3d5;
+  --color-border: #d9c8ac;
+  --color-text: #1d241f;
+  --color-text-muted: #5c665e;
+  --color-on-cat: #fffdf8;
+
+  --color-cat-1: #b5262e;
+  --color-cat-2: #1e6b4a;
+  --color-cat-3: #9a6108;
+  --color-cat-4: #226488;
+  --color-cat-5: #7b3868;
+
+  --color-positive: #167948;
+  --color-positive-soft: #e1f5ea;
+  --color-negative: #c42832;
+  --color-negative-soft: #fbe4e6;
+
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --shadow-card:
+    inset 0 2px 0 rgb(255 255 255 / 0.95), 0 2px 0 rgb(130 98 58 / 0.16),
+    0 10px 22px rgb(60 45 25 / 0.09);
+}
+
+@keyframes xmas-snow-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 18px), 52vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 18px) * -0.5), 112vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes xmas-bulb-twinkle {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.xmas-snowflake {
+  position: absolute;
+  top: -8vh;
+  user-select: none;
+  will-change: transform;
+  animation: xmas-snow-fall var(--snow-duration, 12s) linear var(--snow-delay, 0s) infinite;
+}
+
+:root[data-theme='christmas-dark'] .xmas-snowflake {
+  color: rgb(255 252 245 / 0.85);
+  text-shadow: 0 0 8px rgb(240 192 90 / 0.35);
+}
+
+:root[data-theme='christmas-dark'] .xmas-snowflake[data-tone='gold'] {
+  color: rgb(240 192 90 / 0.82);
+  text-shadow: 0 0 10px rgb(240 192 90 / 0.55);
+}
+
+:root[data-theme='christmas-light'] .xmas-snowflake {
+  color: rgb(88 144 182 / 0.68);
+  text-shadow: 0 1px 3px rgb(255 255 255 / 0.95);
+}
+
+:root[data-theme='christmas-light'] .xmas-snowflake[data-tone='gold'] {
+  color: rgb(186 132 34 / 0.6);
+  text-shadow: 0 1px 3px rgb(255 255 255 / 0.9);
+}
+
+.xmas-bulb {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmas-bulb-twinkle 2.8s ease-in-out var(--bulb-delay, 0s) infinite;
+}
+
+/* Festlicher Schimmer-Akzent auf interaktiven Karten – bewusst ohne Transform/Versatz */
+:root[data-theme^='christmas'] button.rounded-card:not(:disabled) {
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+:root[data-theme^='christmas'] button.rounded-card:not(:disabled):hover {
+  border-color: currentColor;
+  box-shadow:
+    var(--shadow-card),
+    0 0 14px color-mix(in srgb, currentColor 28%, transparent);
+}
+
+:root[data-theme^='christmas'] main {
+  padding-top: max(1.5rem, 22px);
+}
+
 @layer base {
   html,
   body,
@@ -14,6 +153,22 @@
     color: var(--color-text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+  }
+
+  :root[data-theme='christmas-dark'] body {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgb(240 192 90 / 0.12), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgb(230 92 92 / 0.1), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgb(95 212 160 / 0.08), transparent 46%);
+    background-attachment: fixed;
+  }
+
+  :root[data-theme='christmas-light'] body {
+    background-image:
+      radial-gradient(circle at 10% 6%, rgb(181 38 46 / 0.07), transparent 34%),
+      radial-gradient(circle at 90% 8%, rgb(30 107 74 / 0.08), transparent 36%),
+      radial-gradient(circle at 50% 100%, rgb(154 97 8 / 0.07), transparent 44%);
+    background-attachment: fixed;
   }
 
   :focus-visible {
@@ -34,12 +189,20 @@
     background: rgb(0 0 0 / 0.72);
   }
 
+  :root[data-theme='christmas-light'] dialog::backdrop {
+    background: rgb(29 36 31 / 0.45);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       transition-duration: 0.01ms !important;
+    }
+
+    .xmas-snowflake {
+      display: none;
     }
   }
 }

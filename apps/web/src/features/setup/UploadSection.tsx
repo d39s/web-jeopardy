@@ -31,7 +31,7 @@ export function UploadSection({ uploaded, onUpload }: UploadSectionProps) {
           className={cn(
             'rounded-btn border border-border bg-surface-hi p-2 text-text',
             'file:mr-3 file:rounded-btn file:border-0 file:bg-cat-1 file:px-3 file:py-1',
-            'file:font-semibold file:text-bg',
+            'file:font-semibold file:text-on-cat',
           )}
         />
       </label>

@@ -10,6 +10,7 @@ import type {
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { BuildInfo } from '../../components/BuildInfo';
+import { ThemeSwitcher } from '../../components/ThemeSwitcher';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
 import { fetchPool, fetchTopicIndex, parseUploadedFile } from '../../content/loader';
@@ -238,9 +239,12 @@ export function SetupPage() {
 
   return (
     <main className="mx-auto flex min-h-full w-full max-w-4xl flex-col gap-8 p-6 sm:p-10">
-      <header className="flex flex-col gap-2">
-        <h1 className="text-4xl font-bold">{de.setup.heading}</h1>
-        <p className="text-text-muted">{de.setup.intro}</p>
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <h1 className="text-4xl font-bold">{de.setup.heading}</h1>
+          <p className="text-text-muted">{de.setup.intro}</p>
+        </div>
+        <ThemeSwitcher />
       </header>
 
       {resumable && state.definition ? (

@@ -1,6 +1,7 @@
-import { categoryColorAt, selectClueReview } from '@jeopardy/game-core';
+import { selectClueReview } from '@jeopardy/game-core';
 import type { ClueReviewEntry } from '@jeopardy/game-core';
 import { de } from '../../i18n/de';
+import { themeCategoryColorAt } from '../../lib/categoryColor';
 import { useGameState } from '../../state/GameProvider';
 
 /** Beteiligte in Zugreihenfolge; per Veto Eingestiegene sind gekennzeichnet. */
@@ -32,7 +33,7 @@ export function ClueReviewPanel() {
           key={entry.clue.id}
           className="rounded-btn border border-border bg-surface-hi px-4 py-3"
           // Farbe der Kategorie als schmaler Streifen – sie ordnet ein, trägt aber nichts allein.
-          style={{ borderLeft: `4px solid ${categoryColorAt(entry.categoryIndex)}` }}
+          style={{ borderLeft: `4px solid ${themeCategoryColorAt(entry.categoryIndex)}` }}
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <p className="text-sm text-text-muted">

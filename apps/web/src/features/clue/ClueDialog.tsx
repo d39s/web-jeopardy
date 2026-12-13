@@ -8,6 +8,7 @@ import {
 import { Button } from '../../components/ui/Button';
 import { Modal } from '../../components/ui/Modal';
 import { de } from '../../i18n/de';
+import { themeCategoryColor } from '../../lib/categoryColor';
 import { cn } from '../../lib/cn';
 import { useDispatch, useGameState } from '../../state/GameProvider';
 import { ReportQuestion } from '../report/ReportQuestion';
@@ -74,7 +75,9 @@ export function ClueDialog() {
           <header className="flex items-center justify-between gap-3">
             <p
               className="min-w-0 truncate text-base font-bold uppercase tracking-wide sm:text-lg"
-              style={{ color: resolveCategoryColor(open.category, categoryIndex) }}
+              style={{
+                color: themeCategoryColor(resolveCategoryColor(open.category, categoryIndex)),
+              }}
             >
               {open.category.name}
             </p>

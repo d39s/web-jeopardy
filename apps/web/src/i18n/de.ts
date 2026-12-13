@@ -7,6 +7,16 @@ export const de = {
     title: 'Jeopardy',
   },
 
+  theme: {
+    groupLabel: 'Farbschema auswählen',
+    default: 'Standard',
+    defaultShort: 'Standard',
+    christmasDark: 'Weihnachten Dunkel',
+    christmasDarkShort: 'Weihn. Dunkel',
+    christmasLight: 'Weihnachten Hell',
+    christmasLightShort: 'Weihn. Hell',
+  },
+
   review: {
     entry: 'Fragen bewerten',
     heading: 'Schwierigkeit einschätzen',

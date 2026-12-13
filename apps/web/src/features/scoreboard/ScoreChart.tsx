@@ -1,6 +1,7 @@
-import { CATEGORY_COLORS, categoryColorAt } from '@jeopardy/game-core';
+import { CATEGORY_COLORS } from '@jeopardy/game-core';
 import type { ScoreProgress } from '@jeopardy/game-core';
 import { de } from '../../i18n/de';
+import { themeCategoryColorAt } from '../../lib/categoryColor';
 
 /** Zeichenfläche in Nutzerkoordinaten; die Darstellung skaliert über das viewBox. */
 const WIDTH = 640;
@@ -67,7 +68,7 @@ export function ScoreChart({ progress }: ScoreChartProps) {
                 x2={24}
                 y1={4}
                 y2={4}
-                stroke={categoryColorAt(index)}
+                stroke={themeCategoryColorAt(index)}
                 strokeWidth={3}
                 strokeLinecap="round"
                 strokeDasharray={isDashed(index) ? '7 5' : undefined}
@@ -139,7 +140,7 @@ export function ScoreChart({ progress }: ScoreChartProps) {
             key={entry.team.id}
             points={entry.scores.map((score, step) => `${x(step)},${y(score)}`).join(' ')}
             fill="none"
-            stroke={categoryColorAt(index)}
+            stroke={themeCategoryColorAt(index)}
             strokeWidth={2.5}
             strokeLinecap="round"
             strokeLinejoin="round"

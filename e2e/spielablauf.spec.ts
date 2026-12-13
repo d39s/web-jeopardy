@@ -96,8 +96,17 @@ test('laufendes spiel übersteht neuladen und lässt sich fortsetzen', async ({ 
   await revealAnswer(page);
   await settleButton(page, 'Team A').click();
 
-  // Auf das entprellte Speichern warten.
-  await page.waitForFunction(() => localStorage.getItem('jeopardy:v1:state') !== null);
+  // Auf das entprellte Speichern der Wertung warten (nicht nur des Spielstarts).
+  await page.waitForFunction(() => {
+    const raw = localStorage.getItem('jeopardy:v1:state');
+    if (!raw) return false;
+    try {
+      const parsed = JSON.parse(raw) as { events?: unknown[] };
+      return Array.isArray(parsed.events) && parsed.events.length > 0;
+    } catch {
+      return false;
+    }
+  });
 
   await page.reload();
   await expect(page.getByText('Team A: 100 Punkte')).toBeAttached();
