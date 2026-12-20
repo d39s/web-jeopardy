@@ -5,8 +5,8 @@
 - **Verfahren:** Workflow `quizfragen` im Modus `pruefen` (`docs/fragen-workflow.md`)
 - **Hinweis:** Die Klassiker-Liste wurde teilweise aus genau diesen Fragen gefüllt; das Ergebnis
   ist insofern nicht unabhängig. Die Dubletten zu Allgemeinwissen und Popkultur sind es schon.
-- **Empfehlung:** Die unter „Löschen oder ersetzen“ genannten Fragen im Admin-Backend löschen.
-  SQL-Lieferungen ändern oder löschen bewusst nichts.
+- **Empfehlung:** Die unter „Löschen oder ersetzen“ genannten Fragen löschen, am einfachsten mit
+  `2026-12-13-kneipenquiz-bereinigung.sql` unter `/admin/sql`, nachdem die Erweiterung eingespielt ist.
 
 Geprüft: 72 · unverändert gut: 1 · Stufe oder Text anpassen: 12 · löschen oder ersetzen: 59 · unklar: 0
 

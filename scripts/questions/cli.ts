@@ -21,7 +21,7 @@ import type {
   LevelFile,
   WorkflowFile,
 } from './files';
-import { buildDelivery, parseDelivery, questionId } from './sql';
+import { buildCleanup, buildDelivery, parseDelivery, questionId } from './sql';
 import type { DeliveryTopic } from './sql';
 import { classify, fingerprint, lint, matchesClassic, prepareClassics, similarity } from './text';
 import type { Classic, ClassicEntry, SimilarityClass } from './text';
@@ -665,6 +665,77 @@ function sqlCommand(args: string[]): void {
 }
 
 // ---------------------------------------------------------------------------------------------
+// bereinigung: Löschempfehlungen einer Bestandsprüfung als SQL für /admin/sql
+
+function cleanupCommand(args: string[]): void {
+  const { values } = parseArgs({
+    args,
+    options: {
+      dir: { type: 'string' },
+      datum: { type: 'string' },
+      zweck: { type: 'string', default: 'bereinigung' },
+    },
+  });
+  if (!values.dir || !values.datum)
+    fail('Aufruf: bereinigung --dir <prüfverzeichnis> --datum JJJJ-MM-TT [--zweck bereinigung]');
+  const candidates = load<CandidateFile>(join(values.dir, 'kandidaten.json'), 'kandidaten');
+  const { modus, entscheidungen } = readJson(join(values.dir, 'entscheidungen.json')) as {
+    modus: string;
+    entscheidungen: Decision[];
+  };
+  if (modus !== 'pruefen') fail('Bereinigung nur aus einer Bestandsprüfung (Modus „pruefen“).');
+  const original = new Map(candidates.questions.map((q) => [q.key, q]));
+  const items = entscheidungen
+    .filter((d) => d.status === 'verworfen')
+    .map((d) => {
+      const q = original.get(d.key);
+      if (!q) fail(`${d.key} fehlt in kandidaten.json.`);
+      return {
+        topicId: candidates.topicId,
+        id: d.key,
+        question: q.question,
+        answer: q.answer,
+        grund: d.gruende.join(' '),
+      };
+    });
+  if (!items.length) fail('Die Prüfung empfiehlt keine Löschungen.');
+  const base = `${values.datum}-${candidates.topicId}-${values.zweck}`;
+  const sqlFile = join(root, 'content/sql', `${base}.sql`);
+  if (existsSync(sqlFile))
+    fail(`${rel(sqlFile)} existiert bereits; Lieferungen werden nicht überschrieben.`);
+  const header = [
+    `-- Bereinigung: ${items.length} Fragen aus ${candidates.topicId} löschen, die die Bestandsprüfung verworfen hat.`,
+    `-- Datei: content/sql/${base}.sql – erzeugt mit „npm run questions -- bereinigung“; keine Migration.`,
+    '-- Löscht nur wortgleich gespeicherte Fragen und bricht ab, bevor eine Rubrik unter 5 Fragen fällt.',
+  ].join('\n');
+  writeFileSync(sqlFile, buildCleanup(header, base, items));
+  const report = [
+    `# Bereinigung: ${candidates.topicId}`,
+    '',
+    `- **SQL-Datei:** \`content/sql/${base}.sql\``,
+    `- **Grundlage:** Bestandsprüfung in \`${rel(values.dir)}\``,
+    `- **Fragen:** ${items.length}`,
+    '- **Status:** Datei erstellt, **nicht** ausgeführt. Im Admin-Backend unter `/admin/sql` erst als',
+    '  Testlauf, dann ausführen. Die Meldung im Ergebnis nennt, wie viele Fragen tatsächlich gelöscht werden.',
+    '- **Sicherungen:** Gelöscht wird nur, was noch wortgleich gespeichert ist. Bricht ab, wenn eine Rubrik',
+    '  danach weniger als 5 Fragen hätte. Offene Meldungen zu gelöschten Fragen gelten als erledigt.',
+    '  Bewertungshistorie (`difficulty_votes`) bleibt wie beim Löschen im Admin-Backend erhalten.',
+    '',
+    '| ID | Frage | Antwort | Grund |',
+    '| --- | --- | --- | --- |',
+    ...items.map(
+      (i) =>
+        `| \`${i.id}\` | ${i.question.replaceAll('|', '\\|')} | ${i.answer.replaceAll('|', '\\|')} | ${i.grund.replaceAll('|', '\\|')} |`,
+    ),
+    '',
+  ].join('\n');
+  writeFileSync(sqlFile.replace(/\.sql$/, '.md'), report);
+  console.log(
+    `${rel(sqlFile)} mit ${items.length} Löschungen geschrieben (Bericht daneben als .md).`,
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
 
 const commands: Record<string, (args: string[]) => void | Promise<void>> = {
   korpus: corpusCommand,
@@ -674,6 +745,7 @@ const commands: Record<string, (args: string[]) => void | Promise<void>> = {
   format: formatCommand,
   auswerten: evaluateCommand,
   gesamt: combineCommand,
+  bereinigung: cleanupCommand,
   sql: sqlCommand,
 };
 
