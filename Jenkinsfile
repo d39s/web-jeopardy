@@ -1,5 +1,5 @@
 // Pipeline für jenkins.d39s.de. Prüfungen laufen im playwright-Pod, die Images
-// baut kaniko über die gemeinsame Library (harbor.d39s.de/library/web-jeopardy
+// baut podman über die gemeinsame Library (harbor.d39s.de/library/web-jeopardy
 // und harbor.d39s.de/library/web-jeopardy-api).
 //
 // Die Tags ergeben sich aus der Library: br-<branch> auf Zweigen, pr-<nummer>
@@ -100,14 +100,9 @@ pipeline {
         stage('Webimage bauen') {
             agent {
                 kubernetes {
-                    inheritFrom 'kaniko'
-                    defaultContainer 'kaniko'
+                    inheritFrom 'podman'
+                    defaultContainer 'podman'
                 }
-            }
-
-            environment {
-                // https://github.com/GoogleContainerTools/kaniko/issues/2751
-                GODEBUG = 'http2client=0'
             }
 
             steps {
@@ -121,27 +116,21 @@ pipeline {
 
                 // Der Build-Kontext ist das Repository-Wurzelverzeichnis, das
                 // Webimage enthält nur die Oberfläche, keine Fragenpools.
-                kaniko dockerfile: 'docker/Dockerfile',
+                podman dockerfile: 'docker/Dockerfile',
                     image: 'library/web-jeopardy', cache: true
             }
         }
 
         stage('API-Image bauen') {
-            // Eigener Pod und Checkout: Kaniko verändert das Container-Dateisystem.
-            // Zwei Builds dürfen deshalb nicht im selben Kaniko-Container laufen.
             agent {
                 kubernetes {
-                    inheritFrom 'kaniko'
-                    defaultContainer 'kaniko'
+                    inheritFrom 'podman'
+                    defaultContainer 'podman'
                 }
             }
 
-            environment {
-                GODEBUG = 'http2client=0'
-            }
-
             steps {
-                kaniko dockerfile: 'docker/api.Dockerfile',
+                podman dockerfile: 'docker/api.Dockerfile',
                     image: 'library/web-jeopardy-api', cache: true
             }
         }

@@ -232,6 +232,6 @@ Migrationen laufen weiterhin. Ein Image-Update überschreibt keine gepflegten Fr
 
 Das Webimage wird weiterhin mit `docker/Dockerfile` gebaut, das neue API-Image separat mit
 `docker/api.Dockerfile`. Compose baut beide. Jenkins baut beide Images in getrennten
-Kaniko-Pods und veröffentlicht sie als `harbor.d39s.de/library/web-jeopardy` und
+Podman-Pods und veröffentlicht sie als `harbor.d39s.de/library/web-jeopardy` und
 `harbor.d39s.de/library/web-jeopardy-api` mit derselben Tag-Strategie der gemeinsamen Library.
 Die bisherige reine nginx-Auslieferung ohne API reicht nicht mehr aus.

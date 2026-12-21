@@ -217,7 +217,7 @@ graph LR
 | `pre-commit` (lint-staged) | Prettier, `eslint --max-warnings=0` auf geänderte Dateien, `validate:content` bei Änderungen in `content/**` |
 | `commit-msg`               | commitlint (Conventional Commits)                                                                            |
 | `pre-push`                 | `tsc --noEmit` + betroffene Vitest-Tests                                                                     |
-| Jenkins (Zweig und PR)     | install → format → lint → typecheck → content → unit → E2E → Image über kaniko                               |
+| Jenkins (Zweig und PR)     | install → format → lint → typecheck → content → unit → E2E → Image über podman                               |
 
 ---
 

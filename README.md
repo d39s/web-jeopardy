@@ -120,7 +120,7 @@ die gemeinsame [jenkins-library](https://jenkins.d39s.de). Zwei Stufen:
    Die Testberichte entstehen als JUnit unter
    `reports/` und laufen über `publishChecks`/`withChecks` als GitHub-Check zurück; der
    Playwright-Bericht wird als Artefakt gesichert.
-2. **Images bauen** über den Library-Schritt `kaniko`, jeweils in einem eigenen Pod.
+2. **Images bauen** über den Library-Schritt `podman`, jeweils in einem eigenen Pod.
    `docker/Dockerfile` liefert `harbor.d39s.de/library/web-jeopardy`,
    `docker/api.Dockerfile` liefert `harbor.d39s.de/library/web-jeopardy-api`.
    Beide nutzen das Repository-Wurzelverzeichnis als Kontext und dieselbe Tag-Strategie.
@@ -129,8 +129,8 @@ die gemeinsame [jenkins-library](https://jenkins.d39s.de). Zwei Stufen:
    der Startseite ohne Commit.
 
 Die Tags vergibt die Library: `br-<zweig>` auf Zweigen, `pr-<nummer>` bei Pull Requests,
-`latest` auf dem Hauptzweig und Versionsnummern aus Git-Tags. Gibt es kein Ziel, baut kaniko
-mit `--no-push` – der Build wird also auch dort geprüft, wo nichts veröffentlicht wird.
+`latest` auf dem Hauptzweig und Versionsnummern aus Git-Tags. Gibt es kein Ziel, baut podman
+nur, ohne zu pushen – der Build wird also auch dort geprüft, wo nichts veröffentlicht wird.
 
 Eine GitHub-Action gibt es nicht mehr; Jenkins meldet die Ergebnisse als Check nach GitHub
 zurück.
